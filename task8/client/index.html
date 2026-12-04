@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen-Money — учёт финансов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-mark">z</span>
+                <span>zen<span class="brand-light">money</span></span>
+            </a>
+            <div class="side-caption">МЕНЮ</div>
+            <a class="nav-link active" href="#dashboard"><span>▦</span> Обзор</a>
+            <a class="nav-link" href="#transactions"><span>↔</span> Операции</a>
+            <div class="sidebar-note">
+                <span class="note-icon">✦</span>
+                <p>Финансовый порядок начинается с маленьких шагов.</p>
+            </div>
+            <div class="sidebar-bottom">ZEN-MONEY · 2026</div>
+        </aside>
+
+        <main class="main" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="overline">ЛИЧНЫЕ ФИНАНСЫ</p>
+                    <h1>Мой обзор</h1>
+                </div>
+                <div class="today" id="today"></div>
+            </header>
+
+            <section class="summary">
+                <article class="summary-card balance-card">
+                    <div class="card-label">Общий баланс <span>↗</span></div>
+                    <div class="card-value" id="balance">0 ₽</div>
+                    <div class="card-foot">Доходы минус расходы</div>
+                </article>
+                <article class="summary-card income-card">
+                    <div class="card-label"><span class="circle-icon">↙</span> Доходы</div>
+                    <div class="card-value" id="income-total">0 ₽</div>
+                    <div class="card-foot">Сумма поступлений</div>
+                </article>
+                <article class="summary-card expense-card">
+                    <div class="card-label"><span class="circle-icon">↗</span> Расходы</div>
+                    <div class="card-value" id="expense-total">0 ₽</div>
+                    <div class="card-foot">Сумма трат</div>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <section class="panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="overline">НОВАЯ ЗАПИСЬ</p>
+                            <h2 id="form-title">Добавить операцию</h2>
+                        </div>
+                        <span class="heading-mark">＋</span>
+                    </div>
+
+                    <form id="transaction-form">
+                        <div class="type-switch">
+                            <label class="type-option income-option">
+                                <input type="radio" name="type" value="income" checked>
+                                <span>Доход</span>
+                            </label>
+                            <label class="type-option expense-option">
+                                <input type="radio" name="type" value="expense">
+                                <span>Расход</span>
+                            </label>
+                        </div>
+
+                        <label class="field">
+                            <span>Сумма, ₽</span>
+                            <input id="amount" type="number" min="0.01" step="0.01" placeholder="Например, 1500" required>
+                        </label>
+
+                        <label class="field">
+                            <span>Категория</span>
+                            <select id="category" required>
+                                <option value="">Загрузка категорий...</option>
+                            </select>
+                        </label>
+
+                        <label class="field">
+                            <span>Дата</span>
+                            <input id="date" type="date" required>
+                        </label>
+
+                        <label class="field">
+                            <span>Комментарий <small>необязательно</small></span>
+                            <input id="comment" type="text" maxlength="200" placeholder="За что операция?">
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="primary-button" id="submit-button" type="submit">Добавить операцию <span>→</span></button>
+                            <button class="cancel-button hidden" id="cancel-edit" type="button">Отмена</button>
+                        </div>
+                    </form>
+                    <p class="form-message" id="form-message"></p>
+                </section>
+
+                <section class="panel list-panel" id="transactions">
+                    <div class="panel-heading list-heading">
+                        <div>
+                            <p class="overline">ИСТОРИЯ</p>
+                            <h2>Последние операции</h2>
+                        </div>
+                        <span class="records-count" id="records-count">0 записей</span>
+                    </div>
+
+                    <div class="filters">
+                        <label>
+                            <span>Тип</span>
+                            <select id="filter-type">
+                                <option value="">Все</option>
+                                <option value="income">Доходы</option>
+                                <option value="expense">Расходы</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Категория</span>
+                            <select id="filter-category">
+                                <option value="">Все категории</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>С даты</span>
+                            <input id="filter-from" type="date">
+                        </label>
+                        <label>
+                            <span>По дату</span>
+                            <input id="filter-to" type="date">
+                        </label>
+                        <button class="reset-button" id="reset-filters" type="button">Сбросить</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Операция</th>
+                                    <th>Дата</th>
+                                    <th>Сумма</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-list">
+                                <tr><td colspan="4" class="empty-cell">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="list-message" id="list-message"></p>
+                </section>
+            </section>
+
+            <footer>Zen-Money <span>Простота в каждой цифре.</span></footer>
+        </main>
+    </div>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

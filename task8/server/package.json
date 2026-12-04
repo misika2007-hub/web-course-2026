@@ -1,0 +1,14 @@
+{
+  "name": "zen-money",
+  "version": "1.0.0",
+  "description": "Zen-Money full-stack finance tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "express": "^4.22.3"
+  }
+}

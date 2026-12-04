@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNAKE — Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="arcade">
+        <header class="header">
+            <p class="eyebrow">★ INSERT COIN TO PLAY ★</p>
+            <h1>RETRO <span>SNAKE</span></h1>
+            <p class="subtitle">CLASSIC ARCADE GAME</p>
+        </header>
+
+        <section class="game-panel">
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">SCORE</span>
+                    <span class="status-value" id="score">000</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">BEST</span>
+                    <span class="status-value" id="best">000</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">STATUS</span>
+                    <span class="status-value status-text" id="status">READY</span>
+                </div>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="game" width="400" height="400" aria-label="Игровое поле Змейки"></canvas>
+                <div class="overlay" id="overlay">
+                    <div class="overlay-content">
+                        <p class="overlay-kicker" id="overlay-kicker">WELCOME PLAYER</p>
+                        <h2 id="overlay-title">SNAKE<br>GAME</h2>
+                        <p id="overlay-message">Собирай яблоки и не сталкивайся со стенами!</p>
+                        <button id="start-button">▶ СТАРТ</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <span>● PLAYER 1</span>
+                <span>ARROWS TO MOVE</span>
+                <span>© 198X ARCADE</span>
+            </div>
+        </section>
+
+        <section class="help">
+            <div class="help-title">HOW TO PLAY</div>
+            <div class="controls">
+                <div class="keys" aria-label="Стрелки управления">
+                    <span class="key up">↑</span>
+                    <span class="key">←</span>
+                    <span class="key">↓</span>
+                    <span class="key">→</span>
+                </div>
+                <p>Используй стрелки клавиатуры<br>для управления змейкой</p>
+            </div>
+            <p class="tip">СОБИРАЙ <span class="apple-dot">●</span> ЯБЛОКИ — УВЕЛИЧИВАЙ СЧЁТ</p>
+        </section>
+
+        <footer>POWERED BY MISIKA</footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

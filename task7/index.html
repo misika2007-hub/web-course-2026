@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента постов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div class="top-note">ЛИЧНЫЙ БЛОКНОТ · № 07</div>
+            <h1>Заметки <span>на полях</span></h1>
+            <p class="subtitle">лента случайных мыслей из сети</p>
+            <div class="header-doodle" aria-hidden="true">✳︎　✎　✳︎</div>
+        </header>
+
+        <section class="toolbar">
+            <label for="search">Найти запись</label>
+            <div class="search-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input id="search" type="search" placeholder="Начни вводить слово..." autocomplete="off">
+                <button id="clear-search" type="button" aria-label="Очистить поиск">×</button>
+            </div>
+            <p class="search-hint">Поиск работает по заголовку и тексту загруженных записей</p>
+        </section>
+
+        <section class="feed-section">
+            <div class="section-heading">
+                <h2>Лента постов</h2>
+                <span class="count" id="count">Загружено: 0 / 100</span>
+            </div>
+
+            <div id="posts" class="posts" aria-live="polite"></div>
+
+            <div id="loading" class="notice loading hidden">
+                <span class="loader" aria-hidden="true"></span>
+                <span>Загружаю новые записи...</span>
+            </div>
+
+            <div id="empty" class="notice hidden">Ничего не найдено. Попробуй другой запрос.</div>
+
+            <div id="end-message" class="notice end-message hidden">
+                ✦ Всё прочитано! Больше постов нет.
+            </div>
+
+            <div id="error" class="error-box hidden">
+                <span id="error-text">Не удалось загрузить записи.</span>
+                <button id="retry" type="button">Повторить</button>
+            </div>
+
+            <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

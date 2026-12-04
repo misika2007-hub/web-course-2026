@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Special+Elite&display=swap');
+
+:root {
+    --ink: #34352f;
+    --muted: #77766d;
+    --paper: #fffdf3;
+    --line: #ded9c8;
+    --red: #c96d5c;
+    --green: #71866a;
+    --yellow: #f2e6a8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 34px 16px;
+    color: var(--ink);
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    background-color: #e9e5d8;
+    background-image: radial-gradient(#c9c2af 0.7px, transparent 0.7px);
+    background-size: 9px 9px;
+}
+
+.page {
+    width: min(100%, 760px);
+    margin: 0 auto;
+    padding: 34px clamp(18px, 5vw, 54px) 22px;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(118, 151, 174, .17) 32px
+    );
+    border: 1px solid #d2cbb8;
+    box-shadow: 5px 6px 0 rgba(70, 65, 52, .13);
+    position: relative;
+    transform: rotate(-.25deg);
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(201, 109, 92, .42);
+}
+
+.page-header {
+    position: relative;
+    text-align: center;
+    padding: 4px 0 25px;
+    border-bottom: 2px dashed #c9c2af;
+}
+
+.top-note {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transform: rotate(-2deg);
+}
+
+h1 {
+    margin: 17px 0 0;
+    font-family: 'Special Elite', Georgia, serif;
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 span {
+    color: var(--red);
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.header-doodle {
+    position: absolute;
+    right: 4px;
+    bottom: 12px;
+    color: var(--red);
+    font-size: 22px;
+    transform: rotate(8deg);
+}
+
+.toolbar {
+    padding: 22px 0 20px;
+}
+
+.toolbar label, .section-heading h2 {
+    font-family: 'Special Elite', Georgia, serif;
+    font-size: 18px;
+}
+
+.search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+    padding: 7px 12px;
+    border: 2px solid #77766d;
+    border-radius: 7px 3px 8px 4px;
+    background: rgba(255, 255, 255, .55);
+    box-shadow: 2px 3px 0 rgba(52, 53, 47, .08);
+}
+
+.search-wrap span {
+    color: var(--red);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.search-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 18px 'Patrick Hand', cursive;
+}
+
+.search-wrap input::placeholder {
+    color: #aaa596;
+}
+
+.search-wrap button {
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font: 25px 'Patrick Hand', cursive;
+    cursor: pointer;
+}
+
+.search-hint {
+    margin: 6px 2px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.feed-section {
+    padding-top: 5px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin: 0 0 8px;
+}
+
+.count {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.posts {
+    display: grid;
+    gap: 15px;
+}
+
+.post {
+    position: relative;
+    padding: 15px 17px 14px;
+    background: rgba(255, 255, 255, .62);
+    border: 1.5px solid #bcb7a8;
+    border-radius: 4px 9px 5px 7px;
+    box-shadow: 2px 3px 0 rgba(70, 65, 52, .08);
+}
+
+.post:nth-child(3n + 1) {
+    transform: rotate(-.25deg);
+}
+
+.post:nth-child(3n + 2) {
+    transform: rotate(.2deg);
+}
+
+.post::before {
+    content: "✎";
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    color: #b7ad96;
+    font-size: 17px;
+}
+
+.post h3 {
+    max-width: calc(100% - 25px);
+    margin: 0 0 8px;
+    color: #34352f;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.post p {
+    margin: 0;
+    color: #59594f;
+    font-size: 17px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.post-meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+.notice {
+    margin: 20px 0;
+    padding: 13px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+    border: 1px dashed #bcb7a8;
+    background: rgba(255, 255, 255, .45);
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #d6d0bd;
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.end-message {
+    color: var(--green);
+}
+
+.error-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 13px;
+    border: 1px dashed var(--red);
+    color: #a64f43;
+    background: #fff5ef;
+}
+
+.error-box button {
+    padding: 5px 12px;
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    background: transparent;
+    color: #a64f43;
+    font: 16px 'Patrick Hand', cursive;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sentinel {
+    height: 2px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 12px;
+    border-top: 2px dashed #c9c2af;
+    color: #969080;
+    font-size: 13px;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .page {
+        padding: 25px 16px 18px 27px;
+    }
+
+    .page::before {
+        left: 16px;
+    }
+
+    .header-doodle {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .count {
+        margin-bottom: 8px;
+    }
+
+    footer {
+        font-size: 11px;
+    }
+}

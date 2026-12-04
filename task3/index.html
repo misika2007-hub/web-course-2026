@@ -1,39 +1,60 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo-list</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old School Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <h1 class="app__title">Список задач</h1>
+    <main class="app">
+        <header class="topbar">
+            <a class="logo" href="#"><span class="logo-icon">OS</span><span>OLD SCHOOL <b>TASKS</b></span></a>
+            <span class="edition">ЛИЧНЫЙ ПЛАНЕР · ВЫПУСК № 03</span>
+        </header>
 
-    <form class="form" id="todo-form" novalidate>
-      <input
-        type="text"
-        id="todo-input"
-        class="form__input"
-        placeholder="Что нужно сделать?"
-        autocomplete="off"
-      >
-      <button type="submit" class="form__btn">Добавить</button>
-    </form>
+        <section class="intro">
+            <div>
+                <p class="eyebrow">ТВОЙ ДЕНЬ. ТВОИ ПРАВИЛА.</p>
+                <h1>Планы на<br><span>сегодня.</span></h1>
+                <p class="intro-text">Записывай важное, отмечай сделанное<br>и двигайся дальше.</p>
+            </div>
+            <div class="stamp" aria-hidden="true"><span>MAKE</span><strong>IT</strong><span>HAPPEN!</span><i>✳</i></div>
+        </section>
 
-    <p class="warning" id="warning" hidden>Введите текст задачи</p>
+        <section class="workspace">
+            <div class="section-title">
+                <div><p class="eyebrow">РАБОЧАЯ ОБЛАСТЬ</p><h2>Мой список дел <span class="title-star">✳</span></h2></div>
+                <span class="date-label" id="current-date"></span>
+            </div>
 
-    <p class="counter" id="counter">Осталось: 0, Выполнено: 0</p>
+            <form class="add-form" id="task-form">
+                <label class="visually-hidden" for="task-input">Новая задача</label>
+                <span class="input-mark" aria-hidden="true">+</span>
+                <input id="task-input" type="text" placeholder="Что нужно сделать?" autocomplete="off" maxlength="120">
+                <button class="add-button" type="submit">Добавить <span>↗</span></button>
+            </form>
+            <p class="form-message" id="form-message" aria-live="polite"></p>
 
-    <div class="filters" id="filters">
-      <button type="button" class="filters__btn is-active" data-filter="all">Все</button>
-      <button type="button" class="filters__btn" data-filter="active">Активные</button>
-      <button type="button" class="filters__btn" data-filter="completed">Завершённые</button>
-    </div>
+            <div class="list-toolbar">
+                <div class="counters" aria-live="polite">
+                    <span class="counter"><b id="remaining-count">0</b> осталось</span>
+                    <span class="counter-divider">/</span>
+                    <span class="counter"><b id="completed-count">0</b> выполнено</span>
+                </div>
+                <div class="filters" role="group" aria-label="Фильтр задач">
+                    <button class="filter-button active" type="button" data-filter="all">Все</button>
+                    <button class="filter-button" type="button" data-filter="active">Активные</button>
+                    <button class="filter-button" type="button" data-filter="completed">Готовые</button>
+                </div>
+            </div>
 
-    <ul class="todo-list" id="todo-list"></ul>
-  </main>
+            <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
+            <div class="list-footer"><span>✦ ОДИН ШАГ ЗА РАЗ ✦</span><span id="total-count">0 ЗАДАЧ</span></div>
+        </section>
 
-  <script src="script.js" defer></script>
+        <footer class="footer"><span>OLD SCHOOL TASKS</span><span>СДЕЛАНО С ТОЛКОМ И ЛЮБОВЬЮ © 2026</span></footer>
+    </main>
 </body>
 </html>

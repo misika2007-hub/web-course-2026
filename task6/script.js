@@ -1,4 +1,15 @@
 //MODEL
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+const scoreElement = document.getElementById('score');
+const bestElement = document.getElementById('best');
+const statusElement = document.getElementById('status');
+const overlay = document.getElementById('overlay');
+const overlayKicker = document.getElementById('overlay-kicker');
+const overlayTitle = document.getElementById('overlay-title');
+const overlayMessage = document.getElementById('overlay-message');
+const startButton = document.getElementById('start-button');
 
 const CELL_SIZE = 20;
 const CELL_COUNT = canvas.width / CELL_SIZE;

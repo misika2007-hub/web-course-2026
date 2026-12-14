@@ -1,151 +1,258 @@
+//MODEL 
+
 const API_URL = 'https://jsonplaceholder.typicode.com/posts';
 const POSTS_PER_PAGE = 10;
 const MAX_POSTS = 100;
 
-const postsContainer = document.getElementById('posts');
-const searchInput = document.getElementById('search');
-const clearSearchButton = document.getElementById('clear-search');
-const countElement = document.getElementById('count');
-const loadingElement = document.getElementById('loading');
-const emptyElement = document.getElementById('empty');
-const endMessageElement = document.getElementById('end-message');
-const errorElement = document.getElementById('error');
-const errorText = document.getElementById('error-text');
-const retryButton = document.getElementById('retry');
-const sentinel = document.getElementById('sentinel');
-
-let allPosts = [];
-let isLoading = false;
-let hasMore = true;
-let searchTimer = null;
-
-// Отображение постов
-
-function createPost(post) {
-    const article = document.createElement('article');
-    article.className = 'post';
-
-    const title = document.createElement('h3');
-    title.textContent = post.title;
-
-    const body = document.createElement('p');
-    body.textContent = post.body;
-
-    const author = document.createElement('div');
-    author.className = 'post-meta';
-    author.textContent = `автор: user ${post.userId}`;
-
-    article.append(title, body, author);
-    return article;
-}
-
-function renderPosts() {
-    const query = searchInput.value.trim().toLowerCase();
-
-    const filteredPosts = allPosts.filter(post => {
-        const title = post.title.toLowerCase();
-        const body = post.body.toLowerCase();
-
-        return title.includes(query) || body.includes(query);
-    });
-
-    postsContainer.replaceChildren();
-
-    filteredPosts.forEach(post => {
-        postsContainer.appendChild(createPost(post));
-    });
-
-    countElement.textContent = `Загружено: ${allPosts.length} / ${MAX_POSTS}`;
-    emptyElement.classList.toggle('hidden', filteredPosts.length !== 0 || allPosts.length === 0);
-    updateEndMessage();
-}
-
-function updateEndMessage() {
-    const shouldShow = !hasMore && !isLoading && errorElement.classList.contains('hidden');
-    endMessageElement.classList.toggle('hidden', !shouldShow);
-}
-
-// Загрузка данных
-
-async function loadPosts() {
-    if (isLoading || !hasMore || allPosts.length >= MAX_POSTS) {
-        return;
+class PostsModel {
+    constructor(apiUrl) {
+        this.apiUrl = apiUrl;
+        this.allPosts = [];
+        this.isLoading = false;
+        this.hasMore = true;
+        this.listeners = {
+            postsChange: [],
+            loadingChange: [],
+            error: [],
+            endChange: []
+        };
     }
 
-    isLoading = true;
-    loadingElement.classList.remove('hidden');
-    errorElement.classList.add('hidden');
-    endMessageElement.classList.add('hidden');
+    on(event, handler) {
+        this.listeners[event].push(handler);
+    }
 
-    const start = allPosts.length;
-    const limit = Math.min(POSTS_PER_PAGE, MAX_POSTS - start);
+    emit(event, payload) {
+        this.listeners[event].forEach(handler => handler(payload));
+    }
 
-    try {
-        const response = await fetch(`${API_URL}?_start=${start}&_limit=${limit}`);
+    // Загрузка данных
 
-        if (!response.ok) {
-            throw new Error(`Ошибка сервера: ${response.status}`);
+    async loadPosts() {
+        if (this.isLoading || !this.hasMore || this.allPosts.length >= MAX_POSTS) {
+            return;
         }
 
-        const newPosts = await response.json();
+        this.isLoading = true;
+        this.emit('loadingChange', true);
 
-        if (!Array.isArray(newPosts)) {
-            throw new Error('Сервер вернул некорректные данные');
+        const start = this.allPosts.length;
+        const limit = Math.min(POSTS_PER_PAGE, MAX_POSTS - start);
+
+        try {
+            const response = await fetch(`${this.apiUrl}?_start=${start}&_limit=${limit}`);
+
+            if (!response.ok) {
+                throw new Error(`Ошибка сервера: ${response.status}`);
+            }
+
+            const newPosts = await response.json();
+
+            if (!Array.isArray(newPosts)) {
+                throw new Error('Сервер вернул некорректные данные');
+            }
+
+            this.allPosts = this.allPosts.concat(newPosts);
+
+            if (newPosts.length < limit || this.allPosts.length >= MAX_POSTS) {
+                this.hasMore = false;
+            }
+
+            this.emit('postsChange', this.allPosts);
+        } catch (error) {
+            this.emit('error', error);
+        } finally {
+            this.isLoading = false;
+            this.emit('loadingChange', false);
+            this.emit('endChange', { hasMore: this.hasMore, isLoading: this.isLoading, hasError: false });
         }
+    }
 
-        allPosts = allPosts.concat(newPosts);
+    // Поиск
 
-        if (newPosts.length < limit || allPosts.length >= MAX_POSTS) {
-            hasMore = false;
-        }
+    filterPosts(query) {
+        const normalized = query.trim().toLowerCase();
 
-        renderPosts();
-    } catch (error) {
-        errorText.textContent = `Не удалось загрузить посты: ${error.message}`;
-        errorElement.classList.remove('hidden');
-    } finally {
-        isLoading = false;
-        loadingElement.classList.add('hidden');
-        updateEndMessage();
+        return this.allPosts.filter(post => {
+            const title = post.title.toLowerCase();
+            const body = post.body.toLowerCase();
+
+            return title.includes(normalized) || body.includes(normalized);
+        });
     }
 }
 
-// Поиск с задержкой
+//  VIEW 
 
-function applySearch() {
-    renderPosts();
+class PostsView {
+    constructor() {
+        this.postsContainer = document.getElementById('posts');
+        this.searchInput = document.getElementById('search');
+        this.clearSearchButton = document.getElementById('clear-search');
+        this.countElement = document.getElementById('count');
+        this.loadingElement = document.getElementById('loading');
+        this.emptyElement = document.getElementById('empty');
+        this.endMessageElement = document.getElementById('end-message');
+        this.errorElement = document.getElementById('error');
+        this.errorText = document.getElementById('error-text');
+        this.retryButton = document.getElementById('retry');
+        this.sentinel = document.getElementById('sentinel');
+    }
+
+    // Отображение постов
+
+    createPost(post) {
+        const article = document.createElement('article');
+        article.className = 'post';
+
+        const title = document.createElement('h3');
+        title.textContent = post.title;
+
+        const body = document.createElement('p');
+        body.textContent = post.body;
+
+        const author = document.createElement('div');
+        author.className = 'post-meta';
+        author.textContent = `автор: user ${post.userId}`;
+
+        article.append(title, body, author);
+        return article;
+    }
+
+    renderPosts(filteredPosts, allPostsCount) {
+        this.postsContainer.replaceChildren();
+
+        filteredPosts.forEach(post => {
+            this.postsContainer.appendChild(this.createPost(post));
+        });
+
+        this.countElement.textContent = `Загружено: ${allPostsCount} / ${MAX_POSTS}`;
+        this.emptyElement.classList.toggle('hidden', filteredPosts.length !== 0 || allPostsCount === 0);
+    }
+
+    updateEndMessage(shouldShow) {
+        this.endMessageElement.classList.toggle('hidden', !shouldShow);
+    }
+
+    setLoading(isLoading) {
+        this.loadingElement.classList.toggle('hidden', !isLoading);
+    }
+
+    showError(message) {
+        this.errorText.textContent = `Не удалось загрузить посты: ${message}`;
+        this.errorElement.classList.remove('hidden');
+    }
+
+    hideError() {
+        this.errorElement.classList.add('hidden');
+    }
+
+    hideEndMessage() {
+        this.endMessageElement.classList.add('hidden');
+    }
+
+    getSearchQuery() {
+        return this.searchInput.value;
+    }
+
+    clearSearch() {
+        this.searchInput.value = '';
+        this.searchInput.focus();
+    }
+
+    onSearchInput(handler) {
+        this.searchInput.addEventListener('input', handler);
+    }
+
+    onClearSearch(handler) {
+        this.clearSearchButton.addEventListener('click', handler);
+    }
+
+    onRetry(handler) {
+        this.retryButton.addEventListener('click', handler);
+    }
+
+    onSentinelIntersect(handler) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    handler();
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '200px',
+            threshold: 0
+        });
+
+        observer.observe(this.sentinel);
+    }
 }
 
-searchInput.addEventListener('input', () => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(applySearch, 300);
-});
+//  CONTROLLER 
 
-clearSearchButton.addEventListener('click', () => {
-    searchInput.value = '';
-    clearTimeout(searchTimer);
-    applySearch();
-    searchInput.focus();
-});
+class PostsController {
+    constructor(model, view) {
+        this.model = model;
+        this.view = view;
+        this.searchTimer = null;
 
-// Бесконечная прокрутка
+        this.model.on('postsChange', allPosts => {
+            this.render();
+        });
 
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            loadPosts();
-        }
-    });
-}, {
-    root: null,
-    rootMargin: '200px',
-    threshold: 0
-});
+        this.model.on('loadingChange', isLoading => {
+            this.view.setLoading(isLoading);
+        });
 
-observer.observe(sentinel);
+        this.model.on('error', error => {
+            this.view.showError(error.message);
+        });
 
-retryButton.addEventListener('click', loadPosts);
+        this.model.on('endChange', ({ hasMore, isLoading, hasError }) => {
+            const shouldShow = !hasMore && !isLoading && !hasError;
+            this.view.updateEndMessage(shouldShow);
+        });
 
-// Первый запуск
+        this.view.onSearchInput(() => {
+            clearTimeout(this.searchTimer);
+            this.searchTimer = setTimeout(() => this.applySearch(), 300);
+        });
 
-loadPosts();
+        this.view.onClearSearch(() => {
+            this.view.clearSearch();
+            clearTimeout(this.searchTimer);
+            this.applySearch();
+        });
+
+        this.view.onRetry(() => this.loadPosts());
+
+        this.view.onSentinelIntersect(() => this.loadPosts());
+    }
+
+    render() {
+        const query = this.view.getSearchQuery();
+        const filteredPosts = this.model.filterPosts(query);
+        this.view.renderPosts(filteredPosts, this.model.allPosts.length);
+    }
+
+    applySearch() {
+        this.render();
+    }
+
+    loadPosts() {
+        this.view.hideError();
+        this.view.hideEndMessage();
+        this.model.loadPosts();
+    }
+
+    start() {
+        this.loadPosts();
+    }
+}
+
+const model = new PostsModel(API_URL);
+const view = new PostsView();
+const controller = new PostsController(model, view);
+
+controller.start();
